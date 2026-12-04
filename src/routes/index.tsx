@@ -1,23 +1,378 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import type { ReactNode, SubmitEvent } from "react";
+import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
+import { submitPreorder } from "@/lib/preorder.functions";
+import { preorderSchema } from "@/lib/preorder-schema";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Jean.T — Respirant. Durable. Pensé pour la chaleur." },
+      {
+        name: "description",
+        content:
+          "Le débardeur technique conçu pour les journées sous le soleil antillais. Réservez votre place avant le lancement.",
+      },
+      { property: "og:title", content: "Jean.T — Pensé pour la chaleur" },
+      {
+        property: "og:description",
+        content: "Le débardeur technique conçu pour la chaleur et l'humidité des Antilles.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function useReveal(): void {
+  useEffect(() => {
+    document.documentElement.classList.add("reveal-ready");
+    const items = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+    );
+    items.forEach((el) => {
+      observer.observe(el);
+    });
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+}
+
+function Logo({ className = "" }: { className?: string }): ReactNode {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <span className={`inline-flex items-baseline leading-none text-foreground ${className}`}>
+      <span className="font-script font-normal">Jean</span>
+      <span className="font-display font-extrabold tracking-tight">.T</span>
+    </span>
+  );
+}
+
+function Eyebrow({ children }: { children: ReactNode }): ReactNode {
+  return (
+    <p className="font-display text-[0.7rem] font-medium uppercase tracking-[0.35em] text-muted-foreground">
+      {children}
+    </p>
+  );
+}
+
+function Index(): ReactNode {
+  useReveal();
+  return (
+    <main className="overflow-x-hidden bg-background text-foreground">
+      <Hero />
+      <Problem />
+      <Solution />
+      <Preorder />
+      <Footer />
+    </main>
+  );
+}
+
+function Hero(): ReactNode {
+  return (
+    <section className="relative isolate flex min-h-svh flex-col">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-heat" />
+      <div
+        aria-hidden
+        className="animate-drift absolute -right-24 top-24 -z-10 size-72 rounded-full bg-sand/70 blur-3xl sm:size-[28rem]"
       />
-    </div>
+      <div
+        aria-hidden
+        className="animate-drift absolute -left-20 bottom-10 -z-10 size-64 rounded-full bg-glacier/60 blur-3xl [animation-delay:-7s] sm:size-96"
+      />
+
+      <header className="flex items-center justify-between px-6 pt-6 sm:px-10">
+        <Logo className="text-2xl" />
+        <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
+          Guadeloupe · 16°N
+        </span>
+      </header>
+
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-20 sm:px-10">
+        <div className="reveal">
+          <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
+        </div>
+        <h1 className="reveal mt-6">
+          <Logo className="pl-5 text-[5.5rem] sm:pl-8 sm:text-[9rem] lg:text-[12rem]" />
+        </h1>
+        <p className="reveal mt-8 max-w-xl font-display text-2xl font-light leading-snug tracking-tight sm:text-4xl">
+          Respirant. Durable.
+          <br />
+          <span className="font-semibold">Pensé pour la chaleur.</span>
+        </p>
+        <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Le débardeur technique conçu pour les journées sous le soleil antillais.
+        </p>
+        <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a
+            href="#precommande"
+            className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-primary px-8 font-display text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:-translate-y-0.5"
+          >
+            Je veux le mien
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
+          <span className="text-sm text-muted-foreground">Lancement bientôt — places limitées</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 border-t border-foreground/10 text-center font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
+        <span className="py-5">32°C</span>
+        <span className="border-x border-foreground/10 py-5">85% HR</span>
+        <span className="py-5">0 compromis</span>
+      </div>
+    </section>
+  );
+}
+
+const problems = [
+  { icon: Thermometer, text: "La chaleur accablante dès 8h du matin" },
+  { icon: Droplets, text: "Les vêtements qui collent et ne respirent pas" },
+  { icon: Sun, text: "Rien sur le marché n'est fait pour NOUS" },
+];
+
+function Problem(): ReactNode {
+  return (
+    <section className="bg-ink px-6 py-24 text-ink-foreground sm:px-10 sm:py-36">
+      <div className="mx-auto max-w-6xl">
+        <p className="reveal font-display text-[0.7rem] uppercase tracking-[0.35em] text-glacier">
+          01 — Le constat
+        </p>
+        <h2 className="reveal mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+          Vous connaissez cette sensation&nbsp;?
+        </h2>
+        <div className="mt-16 grid gap-px overflow-hidden rounded-sm bg-ink-foreground/10 sm:grid-cols-3">
+          {problems.map(({ icon: Icon, text }, i) => (
+            <div
+              key={text}
+              className="reveal bg-ink p-8 sm:p-10"
+              style={{ transitionDelay: `${String(i * 120)}ms` }}
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="size-7 text-glacier" strokeWidth={1.25} />
+                <span className="font-display text-xs text-ink-foreground/40">0{i + 1}</span>
+              </div>
+              <p className="mt-12 font-display text-xl font-medium leading-snug">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const benefits = [
+  {
+    icon: Wind,
+    title: "Respirant",
+    text: "Tissu technique à haute respirabilité — l'air circule, vous restez frais.",
+    tone: "bg-glacier",
+  },
+  {
+    icon: Feather,
+    title: "Coupe posturale",
+    text: "Maintien du dos et des épaules, confort toute la journée.",
+    tone: "bg-sand",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Durable",
+    text: "Couleurs stables, matière résistante aux lavages répétés.",
+    tone: "bg-muted",
+  },
+];
+
+function Solution(): ReactNode {
+  return (
+    <section className="px-6 py-24 sm:px-10 sm:py-36">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div>
+            <div className="reveal">
+              <Eyebrow>02 — La réponse</Eyebrow>
+            </div>
+            <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+              <Logo className="text-[1.15em] font-normal" /> a été créé pour vous.
+            </h2>
+          </div>
+          <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            Pendant que les autres marques créent des vêtements pour des salles de sport
+            climatisées, <span className="font-medium text-foreground">Jean.T</span> conçoit un
+            débardeur pensé pour la réalité antillaise&nbsp;: chaleur, humidité, mouvement.
+          </p>
+        </div>
+
+        <div className="mt-20 grid gap-4 sm:grid-cols-3">
+          {benefits.map(({ icon: Icon, title, text, tone }, i) => (
+            <article
+              key={title}
+              className={`reveal group relative flex min-h-80 flex-col justify-between overflow-hidden rounded-sm p-8 ${tone}`}
+              style={{ transitionDelay: `${String(i * 120)}ms` }}
+            >
+              <div className="flex items-start justify-between">
+                <span className="font-display text-6xl font-extrabold text-foreground/10">
+                  0{i + 1}
+                </span>
+                <Icon
+                  className="size-8 transition-transform duration-500 group-hover:rotate-12"
+                  strokeWidth={1.25}
+                />
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold tracking-tight">{title}</h3>
+                <p className="mt-3 leading-relaxed text-foreground/75">{text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Preorder(): ReactNode {
+  const submit = useServerFn(submitPreorder);
+  const [firstName, setFirstName] = useState("");
+  const [email, setEmail] = useState("");
+  const [fieldError, setFieldError] = useState<string | null>(null);
+  const mutation = useMutation({ mutationFn: submit });
+  const done = mutation.data?.ok === true;
+  const serverError =
+    mutation.data !== undefined && !mutation.data.ok
+      ? mutation.data.message
+      : mutation.isError
+        ? "Une erreur est survenue. Réessayez dans un instant."
+        : null;
+
+  function onSubmit(e: SubmitEvent<HTMLFormElement>): void {
+    e.preventDefault();
+    const parsed = preorderSchema.safeParse({ firstName, email });
+    if (!parsed.success) {
+      setFieldError(parsed.error.issues[0]?.message ?? "Vérifiez vos informations");
+      return;
+    }
+    setFieldError(null);
+    mutation.mutate({ data: parsed.data });
+  }
+
+  const error = fieldError ?? serverError;
+  const inputClass =
+    "h-14 w-full rounded-none border-0 border-b border-ink-foreground/30 bg-transparent px-0 text-lg text-ink-foreground placeholder:text-ink-foreground/40 focus:border-glacier focus:outline-hidden";
+
+  return (
+    <section
+      id="precommande"
+      className="relative isolate overflow-hidden bg-ink px-6 py-24 text-ink-foreground sm:px-10 sm:py-36"
+    >
+      <div
+        aria-hidden
+        className="absolute -right-32 -top-32 -z-10 size-[30rem] rounded-full bg-glacier/20 blur-3xl"
+      />
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:gap-24">
+        <div>
+          <p className="reveal font-display text-[0.7rem] uppercase tracking-[0.35em] text-glacier">
+            03 — Précommande
+          </p>
+          <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            Soyez parmi les premiers.
+          </h2>
+          <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/70">
+            Jean.T n'est pas encore disponible à la vente. Laissez votre prénom et email pour être
+            prévenu en avant-première dès le lancement.
+          </p>
+        </div>
+
+        <div className="reveal self-end">
+          {done ? (
+            <div
+              role="status"
+              className="rounded-sm border border-glacier/40 bg-ink-foreground/5 p-8 text-lg leading-relaxed"
+            >
+              ✅ Merci ! Vous serez parmi les premiers informés du lancement de Jean.T. À très
+              bientôt !
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
+              <label className="block">
+                <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-ink-foreground/60">
+                  Prénom
+                </span>
+                <input
+                  required
+                  name="firstName"
+                  autoComplete="given-name"
+                  maxLength={80}
+                  value={firstName}
+                  onChange={(e) => {
+                    setFirstName(e.target.value);
+                  }}
+                  placeholder="Votre prénom"
+                  className={inputClass}
+                />
+              </label>
+              <label className="block">
+                <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-ink-foreground/60">
+                  Email
+                </span>
+                <input
+                  required
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  maxLength={255}
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                  }}
+                  placeholder="vous@exemple.com"
+                  className={inputClass}
+                />
+              </label>
+              {error !== null && (
+                <p role="alert" className="text-sm text-sand">
+                  {error}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={mutation.isPending}
+                className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-glacier px-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+              >
+                {mutation.isPending ? "Envoi…" : "Je réserve ma place"}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer(): ReactNode {
+  return (
+    <footer className="bg-sand px-6 py-16 sm:px-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <Logo className="text-6xl" />
+        <div className="space-y-1 text-sm text-foreground/70 sm:text-right">
+          <p>© 2026 Jean.T — Guadeloupe</p>
+          <p>Site en cours de développement — Lancement bientôt</p>
+        </div>
+      </div>
+    </footer>
   );
 }

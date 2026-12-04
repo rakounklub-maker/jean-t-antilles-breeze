@@ -52,3 +52,7 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Project rules
+- Pre-order signups are inserted by the `submitPreorder` server function with a publishable-key client; the table allows anon INSERT only, so the list is never readable from the site.
+- Scroll fade-ins use the `.reveal` class, hidden only once `html.reveal-ready` is set client-side, so content stays visible without JS.
