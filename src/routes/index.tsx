@@ -6,6 +6,7 @@ import type { ReactNode, SubmitEvent } from "react";
 import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
 import { submitPreorder } from "@/lib/preorder.functions";
 import { preorderSchema } from "@/lib/preorder-schema";
+import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,45 +53,15 @@ function useReveal(): void {
   }, []);
 }
 
-function Logo({ className = "", title = "Jean.T" }: { className?: string; title?: string }): ReactNode {
+function Logo({ className = "" }: { className?: string }): ReactNode {
   return (
-    <svg
-      viewBox="0 0 520 220"
-      role="img"
-      aria-label={title}
-      className={`inline-block h-auto text-foreground ${className}`}
-      fill="currentColor"
-    >
-      <title>{title}</title>
-      {/* Grande boucle décorative du J */}
-      <path
-        d="M78 70 C 40 30, 70 4, 120 14 C 170 24, 150 60, 110 58"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      <text x="20" y="160" fontFamily="'Pinyon Script', cursive" fontSize="150">
-        Jean
-      </text>
-      {/* Trait reliant le n au sommet du T */}
-      <path
-        d="M300 132 C 330 100, 360 74, 400 66 L 500 62"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <text
-        x="370"
-        y="160"
-        fontFamily="'Playfair Display', Georgia, serif"
-        fontWeight="900"
-        fontSize="104"
-      >
-        .T
-      </text>
-    </svg>
+    <img
+      src={logoAsset.url}
+      alt="Jean.T"
+      width={456}
+      height={471}
+      className={`inline-block h-auto mix-blend-multiply ${className}`}
+    />
   );
 }
 
@@ -129,7 +100,7 @@ function Hero(): ReactNode {
       />
 
       <header className="flex items-center justify-between px-6 pt-6 sm:px-10">
-        <Logo className="w-24" />
+        <Logo className="-my-6 w-28" />
         <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
           Guadeloupe · 16°N
         </span>
@@ -140,7 +111,7 @@ function Hero(): ReactNode {
           <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
         </div>
         <div className="reveal mt-6">
-          <Logo className="w-64 text-ink sm:w-96 lg:w-[28rem]" />
+          <Logo className="-my-10 w-72 sm:w-96 lg:w-[30rem]" />
         </div>
         <h1 className="reveal mt-8 font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-ink sm:text-8xl lg:text-9xl">
           Vous avez chaud&nbsp;?
@@ -239,7 +210,7 @@ function Solution(): ReactNode {
               <Eyebrow>02 — La réponse</Eyebrow>
             </div>
             <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              <Logo className="inline-block w-[3.2em] align-[-0.35em]" /> a été créé pour vous.
+              <Logo className="-my-[0.6em] w-[2.6em] align-middle" /> a été créé pour vous.
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
@@ -401,7 +372,7 @@ function Footer(): ReactNode {
   return (
     <footer className="bg-sand px-6 py-16 sm:px-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <Logo className="w-48 text-ink" />
+        <Logo className="-my-8 w-52" />
         <div className="space-y-1 text-sm text-foreground/70 sm:text-right">
           <p>© 2026 Jean.T — Guadeloupe</p>
           <p>Site en cours de développement — Lancement bientôt</p>

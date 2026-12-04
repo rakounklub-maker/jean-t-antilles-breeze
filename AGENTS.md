@@ -56,3 +56,4 @@ them unused.
 ## Project rules
 - Pre-order signups are inserted by the `submitPreorder` server function with a publishable-key client; the table allows anon INSERT only, so the list is never readable from the site.
 - Scroll fade-ins use the `.reveal` class, hidden only once `html.reveal-ready` is set client-side, so content stays visible without JS.
+- The logo is the owner-supplied image (src/assets/jean-t-logo.jpg.asset.json) shown unmodified with mix-blend-multiply so its white background melts into light/sand sections; never recreate it as text or SVG.
