@@ -337,8 +337,7 @@ function Solution(): ReactNode {
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Pendant que les autres marques créent des vêtements pour des salles de sport
-            climatisées, <span className="font-medium text-foreground">Jean.T</span> conçoit un
+            <span className="font-medium text-foreground">Jean.T</span> conçoit un
             débardeur taillé pour la chaleur, utile matin et soir.
           </p>
         </div>
