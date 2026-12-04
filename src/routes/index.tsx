@@ -111,9 +111,6 @@ function Hero(): ReactNode {
           <h1 className="reveal mt-6 font-display text-5xl font-extrabold leading-[1.05] text-ink sm:text-6xl xl:text-7xl">
             Vous avez chaud&nbsp;?
           </h1>
-          <p className="reveal mt-6 max-w-xl font-display text-xl font-light leading-snug tracking-tight sm:text-3xl">
-            Respirant. Durable. <span className="font-semibold">Pensé pour la chaleur</span>
-          </p>
           <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
             Le débardeur technique conçu pour les journées sous le soleil antillais
           </p>
