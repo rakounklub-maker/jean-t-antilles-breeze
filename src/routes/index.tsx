@@ -328,7 +328,7 @@ function Solution(): ReactNode {
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Utile matin et soir
+            Utile du matin au soir
           </p>
         </div>
 
