@@ -110,10 +110,7 @@ function Hero(): ReactNode {
         <div className="reveal">
           <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
         </div>
-        <div className="reveal mt-6">
-          <Logo className="-my-10 w-72 sm:w-96 lg:w-[30rem]" />
-        </div>
-        <h1 className="reveal mt-8 font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-ink sm:text-8xl lg:text-9xl">
+        <h1 className="reveal mt-6 font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-ink sm:text-8xl lg:text-9xl">
           Vous avez chaud&nbsp;?
         </h1>
         <p className="reveal mt-6 max-w-xl font-display text-xl font-light leading-snug tracking-tight sm:text-3xl">
