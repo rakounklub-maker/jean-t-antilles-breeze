@@ -19,3 +19,8 @@
 
 - [x] Afficher la vidéo vue de face du mannequin à gauche de la photo avant/arrière, côte à côte sur ordinateur.
 - [x] Vérifier l’affichage et la lecture sur ordinateur et téléphone.
+
+# Deux vidéos distinctes du produit porté
+
+- [x] Présenter les deux fichiers dans « Le produit en mouvement », côte à côte sur ordinateur et successivement sur téléphone, sans modifier les photos.
+- [x] Vérifier les deux lectures et leurs visuels sur ordinateur et téléphone.

@@ -13,6 +13,8 @@ import movementAsset from "@/assets/jean-t-mannequin-mouvement.mp4.asset.json";
 import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
 import prototypeMovementAsset from "@/assets/jean-t-prototype-recu.mp4.asset.json";
 import prototypeMovementPoster from "@/assets/jean-t-prototype-recu-poster.jpg.asset.json";
+import femaleMovementAsset from "@/assets/jean-t-femme-mouvement.mp4.asset.json";
+import femaleMovementPoster from "@/assets/jean-t-femme-mouvement-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -219,10 +221,11 @@ function ProductVideo({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [src]);
 
   return (
     <video
+      key={src}
       ref={videoRef}
       aria-label={label}
       autoPlay
@@ -251,12 +254,32 @@ function ProductMovement(): ReactNode {
         >
           Le produit en mouvement
         </h2>
-        <ProductVideo
-          label="Débardeur Jean.T porté, vue de dos puis de face en mouvement"
-          src={prototypeMovementAsset.url}
-          poster={prototypeMovementPoster.url}
-          className="mx-auto block aspect-[9/16] h-auto w-full max-w-[400px] object-contain"
-        />
+        <div className="mx-auto grid max-w-[832px] grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8">
+          <figure className="mx-auto w-full max-w-[400px]">
+            <ProductVideo
+              label="Débardeur Jean.T porté par une femme, vues avant et arrière en extérieur"
+              src={femaleMovementAsset.url}
+              poster={femaleMovementPoster.url}
+              className="block aspect-[9/16] h-auto w-full object-contain"
+            />
+            <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-foreground/10 pt-4 font-display text-sm">
+              <span>Porté au féminin</span>
+              <span className="text-muted-foreground">Avant / arrière</span>
+            </figcaption>
+          </figure>
+          <figure className="mx-auto w-full max-w-[400px]">
+            <ProductVideo
+              label="Débardeur Jean.T porté par un homme, vues arrière et avant"
+              src={prototypeMovementAsset.url}
+              poster={prototypeMovementPoster.url}
+              className="block aspect-[9/16] h-auto w-full object-contain"
+            />
+            <figcaption className="mt-4 flex items-center justify-between gap-4 border-t border-foreground/10 pt-4 font-display text-sm">
+              <span>Porté au masculin</span>
+              <span className="text-muted-foreground">Arrière / avant</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );

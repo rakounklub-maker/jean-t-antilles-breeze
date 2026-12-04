@@ -59,3 +59,4 @@ them unused.
 - The logo is the owner-supplied image (src/assets/jean-t-logo.jpg.asset.json) shown unmodified with mix-blend-multiply so its white background melts into light/sand sections; never recreate it as text or SVG.
 - Product photography uses CDN asset pointers and native image proportions in the hero and a separate angles section, keeping source images intact and avoiding layout shifts.
 - Product video uses CDN pointers and a poster with its native portrait aspect ratio, with muted inline autoplay and looping so mobile playback needs no visible controls.
+- ProductVideo remounts its video element and renews visibility observation when its source changes, so updates cannot keep playing a previous clip.
