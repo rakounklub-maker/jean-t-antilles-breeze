@@ -333,7 +333,7 @@ function Solution(): ReactNode {
               <Eyebrow>02 — La réponse</Eyebrow>
             </div>
             <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              <Logo className="-my-[0.6em] w-[2.6em] align-middle" /> a été créé pour vous.
+              Créé pour vous.
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
