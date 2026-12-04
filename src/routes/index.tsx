@@ -267,9 +267,6 @@ function Problem(): ReactNode {
   return (
     <section className="bg-ink px-6 py-24 text-ink-foreground sm:px-10 sm:py-36">
       <div className="mx-auto max-w-6xl">
-        <p className="reveal font-display text-[0.7rem] uppercase tracking-[0.35em] text-glacier">
-          01 — Le constat
-        </p>
         <h2 className="reveal mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl text-center mx-auto">
           Vous connaissez cette sensation&nbsp;?
         </h2>
@@ -320,9 +317,6 @@ function Solution(): ReactNode {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div>
-            <div className="reveal">
-              <Eyebrow>02 — La réponse</Eyebrow>
-            </div>
             <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
               Créé pour vous
             </h2>
@@ -400,9 +394,6 @@ function Preorder(): ReactNode {
       />
       <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
-          <p className="reveal font-display text-[0.7rem] uppercase tracking-[0.35em] text-glacier">
-            03 — Précommande
-          </p>
           <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Soyez parmi les premiers
           </h2>
