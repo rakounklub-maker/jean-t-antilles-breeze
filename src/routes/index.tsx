@@ -11,6 +11,8 @@ import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
 import movementAsset from "@/assets/jean-t-mannequin-mouvement.mp4.asset.json";
 import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
+import prototypeMovementAsset from "@/assets/jean-t-prototype-mouvement-v3.mp4.asset.json";
+import prototypeMovementPoster from "@/assets/jean-t-prototype-poster-v3.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -132,6 +134,8 @@ function Hero(): ReactNode {
         <div className="grid min-w-0 grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,0.5fr)_minmax(0,1.1fr)]">
           <ProductVideo
             label="Débardeur Jean.T porté par un mannequin, vue de face en mouvement"
+            src={movementAsset.url}
+            poster={movementPoster.url}
             className="mx-auto block aspect-[9/16] h-auto w-full max-w-[260px] object-cover sm:max-w-none"
           />
           <img
@@ -180,9 +184,13 @@ function ProductAngles(): ReactNode {
 function ProductVideo({
   className = "",
   label,
+  src,
+  poster,
 }: {
   className?: string;
   label: string;
+  src: string;
+  poster: string;
 }): ReactNode {
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -223,12 +231,12 @@ function ProductVideo({
       playsInline
       controls={false}
       preload="metadata"
-      poster={movementPoster.url}
+      poster={poster}
       width={720}
       height={1280}
       className={className}
     >
-      <source src={movementAsset.url} type="video/mp4" />
+      <source src={src} type="video/mp4" />
     </video>
   );
 }
@@ -244,7 +252,9 @@ function ProductMovement(): ReactNode {
           Le produit en mouvement
         </h2>
         <ProductVideo
-          label="Débardeur Jean.T porté par un mannequin, vues avant et arrière en mouvement"
+          label="Débardeur Jean.T porté, vue de dos puis de face en mouvement"
+          src={prototypeMovementAsset.url}
+          poster={prototypeMovementPoster.url}
           className="mx-auto block aspect-[9/16] h-auto w-full max-w-[400px] object-contain"
         />
       </div>
