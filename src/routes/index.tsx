@@ -270,7 +270,7 @@ function Problem(): ReactNode {
         <p className="reveal font-display text-[0.7rem] uppercase tracking-[0.35em] text-glacier">
           01 — Le constat
         </p>
-        <h2 className="reveal mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+        <h2 className="reveal mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl text-center mx-auto">
           Vous connaissez cette sensation&nbsp;?
         </h2>
         <div className="mt-16 grid gap-px overflow-hidden rounded-sm bg-ink-foreground/10 sm:grid-cols-3">
