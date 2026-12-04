@@ -339,7 +339,7 @@ function Solution(): ReactNode {
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
             Pendant que les autres marques créent des vêtements pour des salles de sport
             climatisées, <span className="font-medium text-foreground">Jean.T</span> conçoit un
-            débardeur taillé pour la chaleur, du matin au soir.
+            débardeur taillé pour la chaleur, utile du matin au soir.
           </p>
         </div>
 
