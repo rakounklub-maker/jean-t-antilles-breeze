@@ -103,18 +103,18 @@ function Hero(): ReactNode {
         </span>
       </header>
 
-      <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 lg:py-20">
+      <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 lg:py-20 text-center">
         <div className="min-w-0">
           <div className="reveal">
             <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
           </div>
-          <h1 className="reveal mt-6 font-display text-5xl font-extrabold leading-[1.05] text-ink sm:text-6xl xl:text-7xl text-center">
+          <h1 className="reveal mt-6 font-display text-5xl font-extrabold leading-[1.05] text-ink sm:text-6xl xl:text-7xl">
             Vous avez chaud&nbsp;?
           </h1>
-          <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="reveal mt-6 mx-auto max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
             Le débardeur technique conçu pour les journées sous le soleil antillais
           </p>
-          <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
+          <div className="reveal mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <a
               href="#precommande"
               className="group inline-flex h-14 shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-8 font-display text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:-translate-y-0.5"
