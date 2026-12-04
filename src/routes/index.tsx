@@ -112,10 +112,10 @@ function Hero(): ReactNode {
             Vous avez chaud&nbsp;?
           </h1>
           <p className="reveal mt-6 max-w-xl font-display text-xl font-light leading-snug tracking-tight sm:text-3xl">
-            Respirant. Durable. <span className="font-semibold">Pensé pour la chaleur.</span>
+            Respirant. Durable. <span className="font-semibold">Pensé pour la chaleur</span>
           </p>
           <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Le débardeur technique conçu pour les journées sous le soleil antillais.
+            Le débardeur technique conçu pour les journées sous le soleil antillais
           </p>
           <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
             <a
@@ -306,19 +306,19 @@ const benefits = [
   {
     icon: Wind,
     title: "Respirant",
-    text: "Tissu technique à haute respirabilité — l'air circule, vous restez frais.",
+    text: "Tissu technique à haute respirabilité — l'air circule, vous restez frais",
     tone: "bg-glacier",
   },
   {
     icon: Feather,
     title: "Coupe posturale",
-    text: "Maintien du dos et des épaules, confort toute la journée.",
+    text: "Maintien du dos et des épaules, confort toute la journée",
     tone: "bg-sand",
   },
   {
     icon: ShieldCheck,
     title: "Durable",
-    text: "Couleurs stables, matière résistante aux lavages répétés.",
+    text: "Couleurs stables, matière résistante aux lavages répétés",
     tone: "bg-muted",
   },
 ];
@@ -333,11 +333,11 @@ function Solution(): ReactNode {
               <Eyebrow>02 — La réponse</Eyebrow>
             </div>
             <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              Créé pour vous.
+              Créé pour vous
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Utile matin et soir.
+            Utile matin et soir
           </p>
         </div>
 
@@ -413,7 +413,7 @@ function Preorder(): ReactNode {
             03 — Précommande
           </p>
           <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            Soyez parmi les premiers.
+            Soyez parmi les premiers
           </h2>
           <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/70">
             Jean.T n'est pas encore disponible à la vente. Laissez votre prénom et email pour être
