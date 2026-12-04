@@ -7,6 +7,8 @@ import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } fr
 import { submitPreorder } from "@/lib/preorder.functions";
 import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
+import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
+import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -78,6 +80,7 @@ function Index(): ReactNode {
   return (
     <main className="overflow-x-hidden bg-background text-foreground">
       <Hero />
+      <ProductAngles />
       <Problem />
       <Solution />
       <Preorder />
@@ -88,17 +91,7 @@ function Index(): ReactNode {
 
 function Hero(): ReactNode {
   return (
-    <section className="relative isolate flex min-h-svh flex-col">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-heat" />
-      <div
-        aria-hidden
-        className="animate-drift absolute -right-24 top-24 -z-10 size-72 rounded-full bg-sand/70 blur-3xl sm:size-[28rem]"
-      />
-      <div
-        aria-hidden
-        className="animate-drift absolute -left-20 bottom-10 -z-10 size-64 rounded-full bg-glacier/60 blur-3xl [animation-delay:-7s] sm:size-96"
-      />
-
+    <section className="relative isolate flex flex-col">
       <header className="flex items-center justify-between px-6 pt-6 sm:px-10">
         <Logo className="-my-6 w-28" />
         <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
@@ -106,35 +99,70 @@ function Hero(): ReactNode {
         </span>
       </header>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-20 sm:px-10">
-        <div className="reveal">
-          <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12 lg:py-20">
+        <div className="min-w-0">
+          <div className="reveal">
+            <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
+          </div>
+          <h1 className="reveal mt-6 font-display text-5xl font-extrabold leading-[1.05] text-ink sm:text-6xl xl:text-7xl">
+            Vous avez chaud&nbsp;?
+          </h1>
+          <p className="reveal mt-6 max-w-xl font-display text-xl font-light leading-snug tracking-tight sm:text-3xl">
+            Respirant. Durable. <span className="font-semibold">Pensé pour la chaleur.</span>
+          </p>
+          <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Le débardeur technique conçu pour les journées sous le soleil antillais.
+          </p>
+          <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
+            <a
+              href="#precommande"
+              className="group inline-flex h-14 shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-8 font-display text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:-translate-y-0.5"
+            >
+              Je veux le mien
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <span className="text-sm text-muted-foreground">
+              Lancement bientôt — places limitées
+            </span>
+          </div>
         </div>
-        <h1 className="reveal mt-6 font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-ink sm:text-8xl lg:text-9xl">
-          Vous avez chaud&nbsp;?
-        </h1>
-        <p className="reveal mt-6 max-w-xl font-display text-xl font-light leading-snug tracking-tight sm:text-3xl">
-          Respirant. Durable. <span className="font-semibold">Pensé pour la chaleur.</span>
-        </p>
-        <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Le débardeur technique conçu pour les journées sous le soleil antillais.
-        </p>
-        <div className="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a
-            href="#precommande"
-            className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-primary px-8 font-display text-sm font-medium uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:-translate-y-0.5"
-          >
-            Je veux le mien
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </a>
-          <span className="text-sm text-muted-foreground">Lancement bientôt — places limitées</span>
-        </div>
+        <img
+          src={frontBackAsset.url}
+          alt="Débardeur Jean.T blanc, vues avant et arrière"
+          width={1536}
+          height={1024}
+          fetchPriority="high"
+          className="block h-auto w-full"
+        />
       </div>
 
       <div className="grid grid-cols-3 border-t border-foreground/10 text-center font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
         <span className="py-5">32°C</span>
         <span className="border-x border-foreground/10 py-5">85% HR</span>
         <span className="py-5">0 compromis</span>
+      </div>
+    </section>
+  );
+}
+
+function ProductAngles(): ReactNode {
+  return (
+    <section aria-labelledby="product-angles-title" className="px-6 py-16 sm:px-10 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2
+          id="product-angles-title"
+          className="reveal mb-10 font-display text-4xl font-bold leading-[1.05] sm:text-5xl"
+        >
+          Vue à 360°
+        </h2>
+        <img
+          src={sidesAsset.url}
+          alt="Débardeur Jean.T blanc, vues du côté droit et du côté gauche"
+          width={1536}
+          height={1024}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
       </div>
     </section>
   );
