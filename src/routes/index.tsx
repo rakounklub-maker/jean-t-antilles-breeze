@@ -315,13 +315,13 @@ function Solution(): ReactNode {
   return (
     <section className="px-6 py-24 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-6xl">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div>
             <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
               Créé pour vous
             </h2>
           </div>
-          <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          <p className="reveal text-lg leading-relaxed text-muted-foreground sm:text-xl">
             Utile du matin au soir
           </p>
         </div>
