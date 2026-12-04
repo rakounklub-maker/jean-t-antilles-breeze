@@ -7,7 +7,6 @@ import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } fr
 import { submitPreorder } from "@/lib/preorder.functions";
 import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
-import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
 import movementAsset from "@/assets/jean-t-mannequin-mouvement.mp4.asset.json";
 import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
@@ -106,7 +105,7 @@ function Hero(): ReactNode {
         </span>
       </header>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.45fr] lg:gap-12 lg:py-20">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-2 lg:gap-12 lg:py-20">
         <div className="min-w-0">
           <div className="reveal">
             <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
@@ -133,20 +132,12 @@ function Hero(): ReactNode {
             </span>
           </div>
         </div>
-        <div className="grid min-w-0 grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,0.5fr)_minmax(0,1.1fr)]">
+        <div className="min-w-0">
           <ProductVideo
             label="Débardeur Jean.T porté par un mannequin, vue de face en mouvement"
             src={movementAsset.url}
             poster={movementPoster.url}
-            className="mx-auto block aspect-[9/16] h-auto w-full max-w-[260px] object-cover sm:max-w-none"
-          />
-          <img
-            src={frontBackAsset.url}
-            alt="Débardeur Jean.T blanc, vues avant et arrière"
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-            className="block h-auto w-full"
+            className="mx-auto block aspect-[9/16] h-auto w-full max-w-[260px] object-cover sm:max-w-[340px]"
           />
         </div>
       </div>
