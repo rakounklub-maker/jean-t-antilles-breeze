@@ -11,8 +11,8 @@ import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
 import movementAsset from "@/assets/jean-t-mannequin-mouvement.mp4.asset.json";
 import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
-import prototypeMovementAsset from "@/assets/jean-t-prototype-mouvement-v3.mp4.asset.json";
-import prototypeMovementPoster from "@/assets/jean-t-prototype-poster-v3.jpg.asset.json";
+import prototypeMovementAsset from "@/assets/jean-t-prototype-recu.mp4.asset.json";
+import prototypeMovementPoster from "@/assets/jean-t-prototype-recu-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
