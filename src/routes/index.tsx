@@ -9,8 +9,8 @@ import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
-import movementAsset from "@/assets/jean-t-prototype-mouvement.mp4.asset.json";
-import movementPoster from "@/assets/jean-t-prototype-poster.jpg.asset.json";
+import movementAsset from "@/assets/jean-t-mannequin-mouvement.mp4.asset.json";
+import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -82,8 +82,8 @@ function Index(): ReactNode {
   return (
     <main className="overflow-x-hidden bg-background text-foreground">
       <Hero />
-      <ProductAngles />
       <ProductMovement />
+      <ProductAngles />
       <Problem />
       <Solution />
       <Preorder />
@@ -211,7 +211,7 @@ function ProductMovement(): ReactNode {
         </h2>
         <video
           ref={videoRef}
-          aria-label="Prototype Jean.T porté, vues avant et dos en mouvement"
+          aria-label="Débardeur Jean.T porté par un mannequin, vues avant et arrière en mouvement"
           autoPlay
           muted
           loop
@@ -221,7 +221,7 @@ function ProductMovement(): ReactNode {
           poster={movementPoster.url}
           width={720}
           height={1280}
-          className="mx-auto block aspect-[9/16] h-auto w-full max-w-md object-contain"
+          className="mx-auto block aspect-[9/16] h-auto w-full max-w-[400px] object-contain"
         >
           <source src={movementAsset.url} type="video/mp4" />
         </video>
