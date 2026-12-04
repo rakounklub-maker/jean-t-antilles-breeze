@@ -369,8 +369,7 @@ function Footer(): ReactNode {
   return (
     <footer className="bg-sand px-6 py-16 sm:px-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <Logo className="-my-8 w-52" />
-        <div className="space-y-1 text-sm text-foreground/70 sm:text-right">
+        <div className="space-y-1 text-sm text-foreground/70">
           <p>© 2026 Jean.T — Guadeloupe</p>
           <p>Site en cours de développement — Lancement bientôt</p>
         </div>
