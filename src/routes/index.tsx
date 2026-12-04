@@ -339,7 +339,7 @@ function Solution(): ReactNode {
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
             Pendant que les autres marques créent des vêtements pour des salles de sport
             climatisées, <span className="font-medium text-foreground">Jean.T</span> conçoit un
-            débardeur pensé pour la réalité antillaise&nbsp;: chaleur, humidité, mouvement.
+            débardeur pensé pour ceux qui vivent vraiment sous la chaleur&nbsp;: chaleur, humidité, mouvement.
           </p>
         </div>
 
