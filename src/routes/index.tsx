@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode, SubmitEvent } from "react";
 import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
 import { submitPreorder } from "@/lib/preorder.functions";
@@ -9,6 +9,8 @@ import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
+import movementAsset from "@/assets/jean-t-prototype-mouvement.mp4.asset.json";
+import movementPoster from "@/assets/jean-t-prototype-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -81,6 +83,7 @@ function Index(): ReactNode {
     <main className="overflow-x-hidden bg-background text-foreground">
       <Hero />
       <ProductAngles />
+      <ProductMovement />
       <Problem />
       <Solution />
       <Preorder />
@@ -163,6 +166,65 @@ function ProductAngles(): ReactNode {
           loading="lazy"
           className="block h-auto w-full"
         />
+      </div>
+    </section>
+  );
+}
+
+function ProductMovement(): ReactNode {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video === null) {
+      return () => {
+        // No player was mounted, so no observer needs cleanup.
+      };
+    }
+    video.muted = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            void video.play().catch(() => {
+              // Keep the poster visible when the device blocks autoplay.
+            });
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+  return (
+    <section aria-labelledby="product-movement-title" className="bg-muted px-6 py-16 sm:px-10 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2
+          id="product-movement-title"
+          className="reveal mb-10 font-display text-4xl font-bold leading-[1.05] sm:text-5xl"
+        >
+          Le produit en mouvement
+        </h2>
+        <video
+          ref={videoRef}
+          aria-label="Prototype Jean.T porté, vues avant et dos en mouvement"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls={false}
+          preload="metadata"
+          poster={movementPoster.url}
+          width={720}
+          height={1280}
+          className="mx-auto block aspect-[9/16] h-auto w-full max-w-md object-contain"
+        >
+          <source src={movementAsset.url} type="video/mp4" />
+        </video>
       </div>
     </section>
   );

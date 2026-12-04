@@ -58,3 +58,4 @@ them unused.
 - Scroll fade-ins use the `.reveal` class, hidden only once `html.reveal-ready` is set client-side, so content stays visible without JS.
 - The logo is the owner-supplied image (src/assets/jean-t-logo.jpg.asset.json) shown unmodified with mix-blend-multiply so its white background melts into light/sand sections; never recreate it as text or SVG.
 - Product photography uses CDN asset pointers and native image proportions in the hero and a separate angles section, keeping source images intact and avoiding layout shifts.
+- Product video uses CDN pointers and a poster with its native portrait aspect ratio, with muted inline autoplay and looping so mobile playback needs no visible controls.
