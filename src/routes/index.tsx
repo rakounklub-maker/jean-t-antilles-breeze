@@ -112,7 +112,7 @@ function Hero(): ReactNode {
             Vous avez chaud&nbsp;?
           </h1>
           <p className="reveal mt-6 mx-auto max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Le débardeur technique conçu pour les journées sous le soleil antillais
+            J'ai besoin de respirer
           </p>
           <div className="reveal mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <a
