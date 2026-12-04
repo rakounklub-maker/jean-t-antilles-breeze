@@ -337,8 +337,7 @@ function Solution(): ReactNode {
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            <span className="font-medium text-foreground">Jean.T</span> conçoit un
-            débardeur taillé pour la chaleur, utile matin et soir.
+            Utile matin et soir.
           </p>
         </div>
 
