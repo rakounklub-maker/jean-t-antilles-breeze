@@ -52,12 +52,45 @@ function useReveal(): void {
   }, []);
 }
 
-function Logo({ className = "" }: { className?: string }): ReactNode {
+function Logo({ className = "", title = "Jean.T" }: { className?: string; title?: string }): ReactNode {
   return (
-    <span className={`inline-flex items-baseline leading-none text-foreground ${className}`}>
-      <span className="font-script font-normal">Jean</span>
-      <span className="font-display font-extrabold tracking-tight">.T</span>
-    </span>
+    <svg
+      viewBox="0 0 520 220"
+      role="img"
+      aria-label={title}
+      className={`inline-block h-auto text-foreground ${className}`}
+      fill="currentColor"
+    >
+      <title>{title}</title>
+      {/* Grande boucle décorative du J */}
+      <path
+        d="M78 70 C 40 30, 70 4, 120 14 C 170 24, 150 60, 110 58"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <text x="20" y="160" fontFamily="'Pinyon Script', cursive" fontSize="150">
+        Jean
+      </text>
+      {/* Trait reliant le n au sommet du T */}
+      <path
+        d="M300 132 C 330 100, 360 74, 400 66 L 500 62"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <text
+        x="370"
+        y="160"
+        fontFamily="'Playfair Display', Georgia, serif"
+        fontWeight="900"
+        fontSize="104"
+      >
+        .T
+      </text>
+    </svg>
   );
 }
 
@@ -96,7 +129,7 @@ function Hero(): ReactNode {
       />
 
       <header className="flex items-center justify-between px-6 pt-6 sm:px-10">
-        <Logo className="text-2xl" />
+        <Logo className="w-24" />
         <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
           Guadeloupe · 16°N
         </span>
@@ -106,13 +139,14 @@ function Hero(): ReactNode {
         <div className="reveal">
           <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
         </div>
-        <h1 className="reveal mt-6">
-          <Logo className="pl-5 text-[5.5rem] sm:pl-8 sm:text-[9rem] lg:text-[12rem]" />
+        <div className="reveal mt-6">
+          <Logo className="w-64 text-ink sm:w-96 lg:w-[28rem]" />
+        </div>
+        <h1 className="reveal mt-8 font-display text-6xl font-extrabold leading-[0.95] tracking-tight text-ink sm:text-8xl lg:text-9xl">
+          Vous avez chaud&nbsp;?
         </h1>
-        <p className="reveal mt-8 max-w-xl font-display text-2xl font-light leading-snug tracking-tight sm:text-4xl">
-          Respirant. Durable.
-          <br />
-          <span className="font-semibold">Pensé pour la chaleur.</span>
+        <p className="reveal mt-6 max-w-xl font-display text-xl font-light leading-snug tracking-tight sm:text-3xl">
+          Respirant. Durable. <span className="font-semibold">Pensé pour la chaleur.</span>
         </p>
         <p className="reveal mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
           Le débardeur technique conçu pour les journées sous le soleil antillais.
@@ -205,7 +239,7 @@ function Solution(): ReactNode {
               <Eyebrow>02 — La réponse</Eyebrow>
             </div>
             <h2 className="reveal mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              <Logo className="text-[1.15em] font-normal" /> a été créé pour vous.
+              <Logo className="inline-block w-[3.2em] align-[-0.35em]" /> a été créé pour vous.
             </h2>
           </div>
           <p className="reveal self-end text-lg leading-relaxed text-muted-foreground sm:text-xl">
@@ -367,7 +401,7 @@ function Footer(): ReactNode {
   return (
     <footer className="bg-sand px-6 py-16 sm:px-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-        <Logo className="text-6xl" />
+        <Logo className="w-48 text-ink" />
         <div className="space-y-1 text-sm text-foreground/70 sm:text-right">
           <p>© 2026 Jean.T — Guadeloupe</p>
           <p>Site en cours de développement — Lancement bientôt</p>
