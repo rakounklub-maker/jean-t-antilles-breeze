@@ -102,7 +102,7 @@ function Hero(): ReactNode {
         </span>
       </header>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12 lg:py-20">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.45fr] lg:gap-12 lg:py-20">
         <div className="min-w-0">
           <div className="reveal">
             <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
@@ -129,14 +129,20 @@ function Hero(): ReactNode {
             </span>
           </div>
         </div>
-        <img
-          src={frontBackAsset.url}
-          alt="Débardeur Jean.T blanc, vues avant et arrière"
-          width={1536}
-          height={1024}
-          fetchPriority="high"
-          className="block h-auto w-full"
-        />
+        <div className="grid min-w-0 grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,0.5fr)_minmax(0,1.1fr)]">
+          <ProductVideo
+            label="Débardeur Jean.T porté par un mannequin, vue de face en mouvement"
+            className="mx-auto block aspect-[9/16] h-auto w-full max-w-[260px] object-cover sm:max-w-none"
+          />
+          <img
+            src={frontBackAsset.url}
+            alt="Débardeur Jean.T blanc, vues avant et arrière"
+            width={1536}
+            height={1024}
+            fetchPriority="high"
+            className="block h-auto w-full"
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-3 border-t border-foreground/10 text-center font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
@@ -171,7 +177,13 @@ function ProductAngles(): ReactNode {
   );
 }
 
-function ProductMovement(): ReactNode {
+function ProductVideo({
+  className = "",
+  label,
+}: {
+  className?: string;
+  label: string;
+}): ReactNode {
   const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = videoRef.current;
@@ -200,6 +212,28 @@ function ProductMovement(): ReactNode {
       observer.disconnect();
     };
   }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      aria-label={label}
+      autoPlay
+      muted
+      loop
+      playsInline
+      controls={false}
+      preload="metadata"
+      poster={movementPoster.url}
+      width={720}
+      height={1280}
+      className={className}
+    >
+      <source src={movementAsset.url} type="video/mp4" />
+    </video>
+  );
+}
+
+function ProductMovement(): ReactNode {
   return (
     <section aria-labelledby="product-movement-title" className="bg-muted px-6 py-16 sm:px-10 sm:py-24">
       <div className="mx-auto max-w-6xl">
@@ -209,22 +243,10 @@ function ProductMovement(): ReactNode {
         >
           Le produit en mouvement
         </h2>
-        <video
-          ref={videoRef}
-          aria-label="Débardeur Jean.T porté par un mannequin, vues avant et arrière en mouvement"
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls={false}
-          preload="metadata"
-          poster={movementPoster.url}
-          width={720}
-          height={1280}
+        <ProductVideo
+          label="Débardeur Jean.T porté par un mannequin, vues avant et arrière en mouvement"
           className="mx-auto block aspect-[9/16] h-auto w-full max-w-[400px] object-contain"
-        >
-          <source src={movementAsset.url} type="video/mp4" />
-        </video>
+        />
       </div>
     </section>
   );

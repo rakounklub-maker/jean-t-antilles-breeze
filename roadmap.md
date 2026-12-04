@@ -14,3 +14,8 @@
 - [x] Remplacer l’ancienne vidéo par le fichier vertical 720×1280 fourni et son image d’attente.
 - [x] Placer « Le produit en mouvement » directement sous le hero, centrée et limitée à 400 px sur ordinateur.
 - [x] Vérifier la lecture automatique muette en boucle, sans contrôles, sur ordinateur et téléphone.
+
+# Vidéo mannequin à côté de la photo du hero
+
+- [x] Afficher la vidéo vue de face du mannequin à gauche de la photo avant/arrière, côte à côte sur ordinateur.
+- [x] Vérifier l’affichage et la lecture sur ordinateur et téléphone.
