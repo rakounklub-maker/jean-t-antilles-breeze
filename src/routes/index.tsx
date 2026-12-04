@@ -226,12 +226,6 @@ function ProductMovement(): ReactNode {
   return (
     <section aria-labelledby="product-movement-title" className="bg-muted px-6 py-16 sm:px-10 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <h2
-          id="product-movement-title"
-          className="reveal mb-10 font-display text-4xl font-bold leading-[1.05] sm:text-5xl"
-        >
-          Le produit en mouvement
-        </h2>
         <div className="mx-auto grid max-w-[832px] grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8">
           <figure className="mx-auto w-full max-w-[400px]">
             <ProductVideo
