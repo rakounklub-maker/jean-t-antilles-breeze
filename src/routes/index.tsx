@@ -8,7 +8,6 @@ import { submitPreorder } from "@/lib/preorder.functions";
 import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
-import movementAsset from "@/assets/jean-t-mannequin-mouvement.mp4.asset.json";
 import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
 import prototypeMovementAsset from "@/assets/jean-t-prototype-recu.mp4.asset.json";
 import prototypeMovementPoster from "@/assets/jean-t-prototype-recu-poster.jpg.asset.json";
@@ -133,10 +132,9 @@ function Hero(): ReactNode {
           </div>
         </div>
         <div className="min-w-0">
-          <ProductVideo
-            label="Débardeur Jean.T porté par un mannequin, vue de face en mouvement"
-            src={movementAsset.url}
-            poster={movementPoster.url}
+          <img
+            src={movementPoster.url}
+            alt="Débardeur Jean.T porté par un mannequin"
             className="mx-auto block aspect-[9/16] h-auto w-full max-w-[260px] object-cover sm:max-w-[340px]"
           />
         </div>
