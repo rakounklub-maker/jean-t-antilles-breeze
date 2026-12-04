@@ -8,7 +8,6 @@ import { submitPreorder } from "@/lib/preorder.functions";
 import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
-import movementPoster from "@/assets/jean-t-mannequin-poster.jpg.asset.json";
 import prototypeMovementAsset from "@/assets/jean-t-prototype-recu.mp4.asset.json";
 import prototypeMovementPoster from "@/assets/jean-t-prototype-recu-poster.jpg.asset.json";
 import femaleMovementAsset from "@/assets/jean-t-femme-mouvement.mp4.asset.json";
@@ -104,7 +103,7 @@ function Hero(): ReactNode {
         </span>
       </header>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-2 lg:gap-12 lg:py-20">
+      <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 lg:py-20">
         <div className="min-w-0">
           <div className="reveal">
             <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
@@ -130,13 +129,6 @@ function Hero(): ReactNode {
               Lancement bientôt — places limitées
             </span>
           </div>
-        </div>
-        <div className="min-w-0">
-          <img
-            src={movementPoster.url}
-            alt="Débardeur Jean.T porté par un mannequin"
-            className="mx-auto block aspect-[9/16] h-auto w-full max-w-[260px] object-cover sm:max-w-[340px]"
-          />
         </div>
       </div>
 
