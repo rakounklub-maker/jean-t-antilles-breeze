@@ -93,13 +93,31 @@ function Index(): ReactNode {
   );
 }
 
+function useGeoLocation(): string {
+  const [location, setLocation] = useState("Guadeloupe · 16°N");
+  useEffect(() => {
+    fetch("https://ipapi.co/json/")
+      .then((r) => r.json())
+      .then((data: { city?: string; latitude?: number }) => {
+        if (data.city !== undefined && data.city !== "" && data.latitude !== undefined) {
+          const lat = Math.round(Math.abs(data.latitude));
+          const dir = data.latitude >= 0 ? "N" : "S";
+          setLocation(`${data.city} · ${String(lat)}°${dir}`);
+        }
+      })
+      .catch(() => {});
+  }, []);
+  return location;
+}
+
 function Hero(): ReactNode {
+  const geoLocation = useGeoLocation();
   return (
     <section className="relative isolate flex flex-col">
       <header className="flex items-center justify-between px-6 pt-6 sm:px-10">
         <Logo className="-my-6 w-28" />
         <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
-          Guadeloupe · 16°N
+          {geoLocation}
         </span>
       </header>
 
