@@ -320,7 +320,7 @@ function Solution(): ReactNode {
             Créé pour vous
           </h2>
           <p className="reveal text-lg leading-relaxed text-muted-foreground sm:text-xl sm:text-right">
-            Utile du matin au soir
+            Utile pour vous
           </p>
         </div>
 
