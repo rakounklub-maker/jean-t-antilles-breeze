@@ -7,6 +7,7 @@ import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } fr
 import { submitPreorder } from "@/lib/preorder.functions";
 import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
+import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
 import prototypeMovementAsset from "@/assets/jean-t-prototype-recu.mp4.asset.json";
 import prototypeMovementPoster from "@/assets/jean-t-prototype-recu-poster.jpg.asset.json";
@@ -84,6 +85,7 @@ function Index(): ReactNode {
     <main className="overflow-x-hidden bg-background text-foreground">
       <Hero />
       <ProductMovement />
+      <ProductFrontBack />
       <ProductAngles />
       <Problem />
       <Solution />
@@ -152,6 +154,27 @@ function Hero(): ReactNode {
         <span className="border-x border-foreground/10 py-5">85% HR</span>
         <span className="py-5">0 compromis</span>
       </div>
+    </section>
+  );
+}
+
+function ProductFrontBack(): ReactNode {
+  return (
+    <section aria-label="Débardeur Jean.T, vues avant et arrière" className="px-6 pt-16 sm:px-10 sm:pt-24">
+      <figure className="mx-auto max-w-4xl">
+        <img
+          src={frontBackAsset.url}
+          alt="Débardeur Jean.T blanc sans mannequin, vue avant et vue arrière"
+          width={1536}
+          height={1024}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
+        <figcaption className="mt-4 grid grid-cols-2 text-center font-display text-sm uppercase tracking-[0.25em] text-muted-foreground">
+          <span>Avant</span>
+          <span>Arrière</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }
