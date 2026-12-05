@@ -127,7 +127,7 @@ function Hero(): ReactNode {
       <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 lg:py-20 text-center">
         <div className="min-w-0">
           <div className="reveal">
-            <Eyebrow>Débardeur technique — Édition 01</Eyebrow>
+            <Eyebrow>Débardeur technique Édition 01</Eyebrow>
           </div>
           <h1 className="reveal mt-6 font-display text-4xl font-extrabold leading-[1.05] text-ink sm:text-5xl xl:text-6xl whitespace-nowrap">
             Vous avez chaud&nbsp;?
@@ -144,7 +144,7 @@ function Hero(): ReactNode {
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <span className="text-sm text-muted-foreground">
-              Lancement bientôt — places limitées
+              Lancement bientôt · places limitées
             </span>
           </div>
         </div>
@@ -336,7 +336,7 @@ const benefits = [
   {
     icon: Wind,
     title: "Respirant",
-    text: "Tissu technique à haute respirabilité — l'air circule vous restez frais",
+    text: "Tissu technique à haute respirabilité l'air circule vous restez frais",
     tone: "bg-glacier",
   },
   {
@@ -516,8 +516,8 @@ function Footer(): ReactNode {
     <footer className="bg-sand px-6 py-16 sm:px-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1 text-sm text-foreground/70">
-          <p>© 2026 Jean.T — Guadeloupe</p>
-          <p>Site en cours de développement — Lancement bientôt</p>
+          <p>© 2026 Jean.T Guadeloupe</p>
+          <p>Site en cours de développement Lancement bientôt</p>
         </div>
       </div>
     </footer>
