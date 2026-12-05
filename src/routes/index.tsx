@@ -144,7 +144,7 @@ function ProductAngles(): ReactNode {
       <div className="mx-auto max-w-6xl">
         <h2
           id="product-angles-title"
-          className="reveal mb-10 font-display text-4xl font-bold leading-[1.05] sm:text-5xl"
+          className="reveal mb-10 font-display text-4xl font-bold leading-[1.05] sm:text-5xl text-center"
         >
           Vue à 360°
         </h2>
