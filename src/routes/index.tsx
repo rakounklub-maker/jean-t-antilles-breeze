@@ -357,7 +357,7 @@ function Solution(): ReactNode {
           <h2 className="reveal font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Créé pour vous
           </h2>
-          <p className="reveal text-lg leading-relaxed text-muted-foreground sm:text-xl sm:text-right">
+          <p className="reveal font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl sm:text-right">
             Utile pour vous
           </p>
         </div>
