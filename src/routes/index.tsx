@@ -413,7 +413,7 @@ function Preorder(): ReactNode {
 
         <div className="reveal self-end">
           <a
-            href="https://tally.so/r/WJzG0a"
+            href="https://tally.so/r/rDAee2"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-glacier px-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-y-0.5"
