@@ -140,7 +140,7 @@ function Hero(): ReactNode {
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <span className="text-sm text-muted-foreground">
-              Lancement bientôt · places limitées
+              Lancement bientôt · pièces limitées
             </span>
           </div>
         </div>
