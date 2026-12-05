@@ -418,7 +418,7 @@ function Preorder(): ReactNode {
             rel="noopener noreferrer"
             className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-glacier px-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-y-0.5"
           >
-            Je réserve
+            Pré-réservation
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
