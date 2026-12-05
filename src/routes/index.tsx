@@ -106,7 +106,7 @@ function useGeoLocation(): string {
           const dir = data.latitude >= 0 ? "N" : "S";
           setLocation(`${data.city} · ${String(lat)}°${dir}`);
         }
-        return undefined;
+        return null;
       })
       .catch(() => {});
   }, []);
