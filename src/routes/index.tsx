@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode, SubmitEvent } from "react";
+import type { ReactNode } from "react";
 import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
-import { submitPreorder } from "@/lib/preorder.functions";
-import { preorderSchema } from "@/lib/preorder-schema";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
@@ -395,34 +391,6 @@ function Solution(): ReactNode {
 }
 
 function Preorder(): ReactNode {
-  const submit = useServerFn(submitPreorder);
-  const [firstName, setFirstName] = useState("");
-  const [email, setEmail] = useState("");
-  const [fieldError, setFieldError] = useState<string | null>(null);
-  const mutation = useMutation({ mutationFn: submit });
-  const done = mutation.data?.ok === true;
-  const serverError =
-    mutation.data !== undefined && !mutation.data.ok
-      ? mutation.data.message
-      : mutation.isError
-        ? "Une erreur est survenue. Réessayez dans un instant."
-        : null;
-
-  function onSubmit(e: SubmitEvent<HTMLFormElement>): void {
-    e.preventDefault();
-    const parsed = preorderSchema.safeParse({ firstName, email });
-    if (!parsed.success) {
-      setFieldError(parsed.error.issues[0]?.message ?? "Vérifiez vos informations");
-      return;
-    }
-    setFieldError(null);
-    mutation.mutate({ data: parsed.data });
-  }
-
-  const error = fieldError ?? serverError;
-  const inputClass =
-    "h-14 w-full rounded-none border-0 border-b border-ink-foreground/30 bg-transparent px-0 text-lg text-ink-foreground placeholder:text-ink-foreground/40 focus:border-glacier focus:outline-hidden";
-
   return (
     <section
       id="precommande"
@@ -444,67 +412,15 @@ function Preorder(): ReactNode {
         </div>
 
         <div className="reveal self-end">
-          {done ? (
-            <div
-              role="status"
-              className="rounded-sm border border-glacier/40 bg-ink-foreground/5 p-8 text-lg leading-relaxed"
-            >
-              ✅ Merci ! Vous serez parmi les premiers informés du lancement de Jean.T. À très
-              bientôt !
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
-              <label className="block">
-                <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-ink-foreground/60">
-                  Prénom
-                </span>
-                <input
-                  required
-                  name="firstName"
-                  autoComplete="given-name"
-                  maxLength={80}
-                  value={firstName}
-                  onChange={(e) => {
-                    setFirstName(e.target.value);
-                  }}
-                  placeholder="Votre prénom"
-                  className={inputClass}
-                />
-              </label>
-              <label className="block">
-                <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-ink-foreground/60">
-                  Email
-                </span>
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  inputMode="email"
-                  maxLength={255}
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                  }}
-                  placeholder="vous@exemple.com"
-                  className={inputClass}
-                />
-              </label>
-              {error !== null && (
-                <p role="alert" className="text-sm text-sand">
-                  {error}
-                </p>
-              )}
-              <button
-                type="submit"
-                disabled={mutation.isPending}
-                className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-glacier px-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-              >
-                {mutation.isPending ? "Envoi…" : "Je réserve"}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </form>
-          )}
+          <a
+            href="https://tally.so/r/WJzG0a"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-glacier px-8 font-display text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-transform hover:-translate-y-0.5"
+          >
+            Je réserve
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </a>
         </div>
       </div>
     </section>
