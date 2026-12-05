@@ -406,8 +406,7 @@ function Preorder(): ReactNode {
             Soyez parmi les premiers
           </h2>
           <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/70">
-            Jean.T n'est pas encore disponible à la vente. Laissez votre prénom et email pour être
-            prévenu en avant-première dès le lancement.
+            Jean.T n'est pas encore disponible à la vente. Pré-réserver pour être prévenu en avant-première dès le lancement.
           </p>
         </div>
 
