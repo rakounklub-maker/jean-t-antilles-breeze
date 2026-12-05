@@ -336,19 +336,19 @@ const benefits = [
   {
     icon: Wind,
     title: "Respirant",
-    text: "Tissu technique à haute respirabilité — l'air circule, vous restez frais",
+    text: "Tissu technique à haute respirabilité — l'air circule vous restez frais",
     tone: "bg-glacier",
   },
   {
     icon: Feather,
     title: "Coupe posturale",
-    text: "Maintien du dos et des épaules, confort toute la journée",
+    text: "Maintien du dos et des épaules confort toute la journée",
     tone: "bg-sand",
   },
   {
     icon: ShieldCheck,
     title: "Durable",
-    text: "Couleurs stables, matière résistante aux lavages répétés",
+    text: "Couleurs stables matière résistante aux lavages répétés",
     tone: "bg-muted",
   },
 ];
