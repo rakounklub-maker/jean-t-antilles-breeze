@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
@@ -434,6 +434,14 @@ function Footer(): ReactNode {
           <p>© 2026 Jean.T Guadeloupe</p>
           <p>Site en cours de développement Lancement bientôt</p>
         </div>
+        <nav aria-label="Informations" className="flex flex-wrap gap-6 text-sm text-foreground/70">
+          <a className="underline" href="mailto:contact@jean-t.fr">
+            contact@jean-t.fr
+          </a>
+          <Link className="underline" to="/mentions-legales">
+            Mentions légales
+          </Link>
+        </nav>
       </div>
     </footer>
   );
