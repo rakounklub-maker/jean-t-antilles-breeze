@@ -404,7 +404,7 @@ function Preorder(): ReactNode {
           </p>
         </div>
 
-        <div className="reveal self-end">
+        <div className="reveal flex w-fit flex-col items-center self-end">
           <a
             href="https://tally.so/r/rDAee2"
             target="_blank"
