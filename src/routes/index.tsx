@@ -406,6 +406,14 @@ function Preorder(): ReactNode {
 
         <div className="reveal self-end">
           <a
+            href="https://tally.so/r/WJzG0a"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-4 flex w-fit items-center gap-3 rounded-full border border-ink-foreground/40 px-8 py-4 font-display text-sm font-medium text-ink-foreground transition-transform hover:-translate-y-0.5"
+          >
+            Donnez votre avis (2 min)
+          </a>
+          <a
             href="https://tally.so/r/rDAee2"
             target="_blank"
             rel="noopener noreferrer"
@@ -413,14 +421,6 @@ function Preorder(): ReactNode {
           >
             Pré-réservation
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </a>
-          <a
-            href="https://tally.so/r/WJzG0a"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 flex w-fit items-center gap-3 rounded-full border border-ink-foreground/40 px-8 py-4 font-display text-sm font-medium text-ink-foreground transition-transform hover:-translate-y-0.5"
-          >
-            Donnez votre avis (2 min)
           </a>
         </div>
       </div>
