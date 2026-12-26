@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRight, Droplets, Feather, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
+import { ArrowRight, Droplets, ShieldCheck, Sun, Thermometer, Wind } from "lucide-react";
 import logoAsset from "@/assets/jean-t-logo.jpg.asset.json";
 import frontBackAsset from "@/assets/jean-t-avant-arriere.png.asset.json";
 import sidesAsset from "@/assets/jean-t-cotes.png.asset.json";
@@ -336,12 +336,6 @@ const benefits = [
     tone: "bg-glacier",
   },
   {
-    icon: Feather,
-    title: "Coupe posturale",
-    text: "Maintien du dos et des épaules confort toute la journée",
-    tone: "bg-sand",
-  },
-  {
     icon: ShieldCheck,
     title: "Durable",
     text: "Couleurs stables matière résistante aux lavages répétés",
@@ -362,7 +356,7 @@ function Solution(): ReactNode {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-4 sm:grid-cols-3">
+        <div className="mt-20 grid gap-4 sm:grid-cols-2">
           {benefits.map(({ icon: Icon, title, text, tone }, i) => (
             <article
               key={title}
