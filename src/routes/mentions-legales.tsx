@@ -60,8 +60,7 @@ function LegalNotice(): ReactNode {
           informations saisies servent à étudier le projet Jean.T et à vous informer de son lancement.
         </p>
         <p>
-          L'affichage du site fait appel à Google Fonts (polices) et à ipapi.co (ville approximative
-          affichée en haut de page). Ces services reçoivent votre adresse IP.
+          L'affichage du site fait appel à Google Fonts (polices). Ce service reçoit votre adresse IP.
         </p>
         <p>
           Pour accéder à vos données, les corriger ou les faire supprimer, écrivez à <Contact />. Vous
