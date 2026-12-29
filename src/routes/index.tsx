@@ -281,7 +281,7 @@ function ProductMovement(): ReactNode {
 const problems = [
   { icon: Thermometer, text: "La chaleur accablante dès 8h du matin" },
   { icon: Droplets, text: "Les vêtements qui collent et ne respirent pas" },
-  { icon: Sun, text: "Et si un débardeur était pensé pour NOUS ?" },
+  { icon: Sun, text: "Et si un débardeur était pensé pour NOUS" },
 ];
 
 function Problem(): ReactNode {
