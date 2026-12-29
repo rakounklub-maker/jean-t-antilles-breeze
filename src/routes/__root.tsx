@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Jean.T — Le débardeur technique pensé pour la chaleur" },
-      { name: "description", content: "Respirant. Durable. Pensé pour la chaleur. Le débardeur technique conçu en Guadeloupe." },
+      { name: "description", content: "Pensé pour la chaleur. Le débardeur technique conçu en Guadeloupe." },
       { name: "author", content: "Jean.T" },
       { property: "og:title", content: "Jean.T" },
       { property: "og:description", content: "Le débardeur technique pensé pour la chaleur des Antilles." },

@@ -13,7 +13,7 @@ import femaleMovementPoster from "@/assets/jean-t-femme-mouvement-poster.jpg.ass
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Jean.T — Respirant. Durable. Pensé pour la chaleur." },
+      { title: "Jean.T — Pensé pour la chaleur." },
       {
         name: "description",
         content:
@@ -149,7 +149,7 @@ function Hero(): ReactNode {
       <div className="grid grid-cols-3 border-t border-foreground/10 text-center font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
         <span className="py-5">32°C</span>
         <span className="border-x border-foreground/10 py-5">85% HR</span>
-        <span className="py-5">0 compromis</span>
+        <span className="py-5">Pensé en Guadeloupe</span>
       </div>
     </section>
   );
@@ -331,13 +331,13 @@ function Problem(): ReactNode {
 const benefits = [
   {
     icon: Wind,
-    title: "Respirant",
+    title: "Respirabilité",
     text: "Objectif : un tissu respirant",
     tone: "bg-glacier",
   },
   {
     icon: ShieldCheck,
-    title: "Durable",
+    title: "Tenue",
     text: "Objectif : des couleurs qui tiennent et une matière qui résiste aux lavages",
     tone: "bg-muted",
   },
