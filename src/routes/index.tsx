@@ -91,32 +91,13 @@ function Index(): ReactNode {
   );
 }
 
-function useGeoLocation(): string {
-  const [location, setLocation] = useState("Guadeloupe · 16°N");
-  useEffect(() => {
-    fetch("https://ipapi.co/json/")
-      .then((r) => r.json())
-      .then((data: { city?: string; latitude?: number }) => {
-        if (data.city !== undefined && data.city !== "" && data.latitude !== undefined) {
-          const lat = Math.round(Math.abs(data.latitude));
-          const dir = data.latitude >= 0 ? "N" : "S";
-          setLocation(`${data.city} · ${String(lat)}°${dir}`);
-        }
-        return null;
-      })
-      .catch(() => {});
-  }, []);
-  return location;
-}
-
 function Hero(): ReactNode {
-  const geoLocation = useGeoLocation();
   return (
     <section className="relative isolate flex flex-col">
       <header className="flex items-center justify-between px-6 pt-6 sm:px-10">
         <Logo className="-my-6 w-28" />
         <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-muted-foreground">
-          {geoLocation}
+          Guadeloupe · 16°N
         </span>
       </header>
 
@@ -146,10 +127,9 @@ function Hero(): ReactNode {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 border-t border-foreground/10 text-center font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
-        <span className="py-5">32°C</span>
-        <span className="border-x border-foreground/10 py-5">85% HR</span>
-        <span className="py-5">Pensé en Guadeloupe</span>
+      <div className="grid grid-cols-2 border-t border-foreground/10 text-center font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
+        <span className="py-5">Pensé pour la chaleur</span>
+        <span className="border-l border-foreground/10 py-5">Pensé en Guadeloupe</span>
       </div>
     </section>
   );
@@ -171,6 +151,7 @@ function ProductFrontBack(): ReactNode {
           <span>Avant</span>
           <span>Arrière</span>
         </figcaption>
+        <p className="mt-6 text-center text-xs text-muted-foreground">Visuels générés par IA · non contractuels</p>
       </figure>
     </section>
   );
@@ -194,6 +175,7 @@ function ProductAngles(): ReactNode {
           loading="lazy"
           className="block h-auto w-full"
         />
+        <p className="mt-6 text-center text-xs text-muted-foreground">Visuels générés par IA · non contractuels</p>
       </div>
     </section>
   );
@@ -290,6 +272,7 @@ function ProductMovement(): ReactNode {
             </figcaption>
           </figure>
         </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">Visuels générés par IA · non contractuels</p>
       </div>
     </section>
   );
