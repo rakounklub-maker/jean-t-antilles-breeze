@@ -298,7 +298,7 @@ function ProductMovement(): ReactNode {
 const problems = [
   { icon: Thermometer, text: "La chaleur accablante dès 8h du matin" },
   { icon: Droplets, text: "Les vêtements qui collent et ne respirent pas" },
-  { icon: Sun, text: "Rien sur le marché n'est fait pour NOUS" },
+  { icon: Sun, text: "Et si un débardeur était pensé pour NOUS ?" },
 ];
 
 function Problem(): ReactNode {
@@ -400,7 +400,7 @@ function Preorder(): ReactNode {
             Soyez parmi les premiers
           </h2>
           <p className="reveal mt-6 max-w-md text-lg leading-relaxed text-ink-foreground/70">
-            Jean.T n'est pas encore disponible à la vente. Pré-réserver pour être prévenu en avant-première dès le lancement.
+            Jean.T n'est pas encore disponible à la vente. Pré-réservez pour être prévenu en avant-première dès le lancement.
           </p>
         </div>
 
@@ -434,7 +434,7 @@ function Footer(): ReactNode {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1 text-sm text-foreground/70">
           <p>© 2026 Jean.T Guadeloupe</p>
-          <p>Site en cours de développement Lancement bientôt</p>
+          <p>Site en cours de développement · Lancement bientôt</p>
         </div>
         <nav aria-label="Informations" className="flex flex-wrap gap-6 text-sm text-foreground/70">
           <a className="underline" href="mailto:contact@jean-t.fr">
