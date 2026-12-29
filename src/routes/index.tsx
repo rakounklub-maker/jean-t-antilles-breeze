@@ -332,13 +332,13 @@ const benefits = [
   {
     icon: Wind,
     title: "Respirant",
-    text: "Tissu technique à haute respirabilité l'air circule vous restez frais",
+    text: "Objectif : un tissu respirant",
     tone: "bg-glacier",
   },
   {
     icon: ShieldCheck,
     title: "Durable",
-    text: "Couleurs stables matière résistante aux lavages répétés",
+    text: "Objectif : des couleurs qui tiennent et une matière qui résiste aux lavages",
     tone: "bg-muted",
   },
 ];
